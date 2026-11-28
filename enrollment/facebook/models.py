@@ -13,14 +13,14 @@ class FacebookProfile(models.Model):
     bio = models.CharField(max_length=160, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    full_name = models.CharField(max_length=120, default='Alex Morgan')
+    full_name = models.CharField(max_length=120, default='Awin Ocab')
     intro = models.CharField(
         max_length=240,
         default='Coffee enthusiast, weekend traveler, and curious by nature.',
     )
-    location = models.CharField(max_length=120, default='Seattle, Washington')
-    workplace = models.CharField(max_length=120, default='Northstar Studio')
-    education = models.CharField(max_length=120, default='University of Washington')
+    location = models.CharField(max_length=120, default='Pitpiwpiwwiwiw, Pilipipines')
+    workplace = models.CharField(max_length=120, default='Bahay lang')
+    education = models.CharField(max_length=120, default='Dalubhasaan ng Lungsod ng Lucena')
     friends_count = models.PositiveIntegerField(default=1284)
     profile_picture = models.ImageField(
         upload_to='profile_pictures/',
