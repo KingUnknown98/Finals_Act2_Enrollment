@@ -15,7 +15,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='facebookprofile',
             name='education',
-            field=models.CharField(default='University of Washington', max_length=120),
+            field=models.CharField(default='Dalubhasaan ng Lungsod ng Lucena', max_length=120),
         ),
         migrations.AddField(
             model_name='facebookprofile',
@@ -25,7 +25,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='facebookprofile',
             name='full_name',
-            field=models.CharField(default='Alex Morgan', max_length=120),
+            field=models.CharField(default='Awin Ocab', max_length=120),
         ),
         migrations.AddField(
             model_name='facebookprofile',
@@ -35,12 +35,12 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='facebookprofile',
             name='workplace',
-            field=models.CharField(default='Northstar Studio', max_length=120),
+            field=models.CharField(default='Bahay lang', max_length=120),
         ),
         migrations.AlterField(
             model_name='facebookprofile',
             name='location',
-            field=models.CharField(default='Seattle, Washington', max_length=120),
+            field=models.CharField(default='Pitipiwpiwwiwiw, Pilipipines', max_length=120),
         ),
         migrations.AlterField(
             model_name='facebookprofile',
