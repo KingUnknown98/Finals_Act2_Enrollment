@@ -1,0 +1,252 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>{{ profile.display_name }} | Facebook</title>
+    <link rel="stylesheet" href="{% static 'facebook/profile.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <a class="brand-mark" href="/" aria-label="Facebook profile">f</a>
+            <div class="search-pill" aria-label="Search">
+                <span class="search-icon" aria-hidden="true"></span>
+                <span>Search Facebook</span>
+            </div>
+        </div>
+        <nav class="top-navigation" aria-label="Main navigation">
+            <a class="top-nav-item active" href="#profile" aria-label="Profile">
+                <span aria-hidden="true">⌂</span>
+            </a>
+            <a class="top-nav-item" href="#friends" aria-label="Friends">
+                <span aria-hidden="true">♧</span>
+            </a>
+            <a class="top-nav-item" href="#photos" aria-label="Photos">
+                <span aria-hidden="true">▧</span>
+            </a>
+        </nav>
+        <div class="topbar-actions">
+            <span class="topbar-name">Facebook</span>
+            <span class="mini-avatar" aria-hidden="true">AM</span>
+        </div>
+    </header>
+
+    <main id="profile" class="page-shell">
+        <section class="profile-header card">
+            <div class="cover-art">
+                <div class="cover-orb cover-orb-one"></div>
+                <div class="cover-orb cover-orb-two"></div>
+                <div class="cover-caption">
+                    <span class="cover-caption-kicker">LIFE LATELY</span>
+                    <span>Collecting little moments.</span>
+                </div>
+            </div>
+
+            <div class="profile-summary">
+                <div class="profile-photo-wrap">
+                    {% if profile.profile_picture %}
+                        <img class="profile-photo" src="{{ profile.profile_picture.url }}" alt="{{ profile.display_name }}'s profile picture">
+                    {% else %}
+                        <div class="profile-photo profile-photo-placeholder" role="img" aria-label="{{ profile.display_name }} profile picture placeholder">AM</div>
+                    {% endif %}
+                </div>
+                <div class="profile-intro">
+                    <h1>{{ profile.display_name }}</h1>
+                    <p>{{ profile.friends_count }} friends</p>
+                    <div class="friend-stack" aria-hidden="true">
+                        <span class="friend-avatar avatar-one">J</span>
+                        <span class="friend-avatar avatar-two">M</span>
+                        <span class="friend-avatar avatar-three">S</span>
+                        <span class="friend-avatar avatar-four">+</span>
+                    </div>
+                </div>
+                <div class="profile-tools">
+                    <form class="photo-upload-form" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <label class="button button-secondary choose-photo" for="profile-picture-input">
+                            <span class="camera-icon" aria-hidden="true"></span>
+                            Choose photo
+                        </label>
+                        <input
+                            class="photo-file-input"
+                            id="profile-picture-input"
+                            type="file"
+                            name="{{ picture_form.profile_picture.html_name }}"
+                            accept="image/*"
+                            required
+                        >
+                        <button class="button button-primary" type="submit">Upload picture</button>
+                        {% if picture_form.profile_picture.errors %}
+                            <span class="form-error" role="alert">{{ picture_form.profile_picture.errors.0 }}</span>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+
+            {% if messages %}
+                <div class="notice-list" aria-live="polite">
+                    {% for message in messages %}
+                        <p class="notice">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <nav class="profile-tabs" aria-label="Profile sections">
+                <a class="selected" href="#posts">Posts</a>
+                <a href="#about">About</a>
+                <a href="#friends">Friends</a>
+                <a href="#photos">Photos</a>
+                <a href="#posts">More <span aria-hidden="true">⌄</span></a>
+            </nav>
+        </section>
+
+        <div class="profile-content">
+            <aside class="left-column">
+                <section id="about" class="card info-card">
+                    <h2>Intro</h2>
+                    <p class="intro-quote">{{ profile.intro_text }}</p>
+                    <div class="info-row">
+                        <span class="info-icon work-icon" aria-hidden="true"></span>
+                        <span>Works at <strong>{{ profile.workplace }}</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon school-icon" aria-hidden="true"></span>
+                        <span>Studied at <strong>{{ profile.education }}</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon location-icon" aria-hidden="true"></span>
+                        <span>Lives in <strong>{{ profile.location }}</strong></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon heart-icon" aria-hidden="true"></span>
+                        <span>Making the most of every day</span>
+                    </div>
+                </section>
+
+                <section id="friends" class="card friends-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Friends</h2>
+                            <p>{{ profile.friends_count }} friends</p>
+                        </div>
+                        <a href="#friends">See all friends</a>
+                    </div>
+                    <div class="friend-grid">
+                        <div class="friend-tile">
+                            <span class="friend-picture friend-picture-one">JM</span>
+                            <strong>Jamie Miller</strong>
+                        </div>
+                        <div class="friend-tile">
+                            <span class="friend-picture friend-picture-two">SK</span>
+                            <strong>Sam Kim</strong>
+                        </div>
+                        <div class="friend-tile">
+                            <span class="friend-picture friend-picture-three">AR</span>
+                            <strong>Avery Rose</strong>
+                        </div>
+                        <div class="friend-tile">
+                            <span class="friend-picture friend-picture-four">TC</span>
+                            <strong>Taylor Chen</strong>
+                        </div>
+                        <div class="friend-tile">
+                            <span class="friend-picture friend-picture-five">DL</span>
+                            <strong>Devon Lee</strong>
+                        </div>
+                        <div class="friend-tile">
+                            <span class="friend-picture friend-picture-six">MG</span>
+                            <strong>Morgan Gray</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="profile-footer">
+                    Privacy · Terms · Advertising · Cookies · More · © 2026
+                </footer>
+            </aside>
+
+            <section id="posts" class="right-column" aria-label="Profile posts">
+                <section id="photos" class="card photos-preview">
+                    <div class="section-heading">
+                        <h2>Photos</h2>
+                        <a href="#photos">See all photos</a>
+                    </div>
+                    <div class="photo-grid" aria-label="Recent photos">
+                        <div class="photo-tile photo-tile-one"><span>Weekend away</span></div>
+                        <div class="photo-tile photo-tile-two"><span>Golden hour</span></div>
+                        <div class="photo-tile photo-tile-three"><span>Slow mornings</span></div>
+                    </div>
+                </section>
+
+                <div class="posts-toolbar">
+                    <h2>Posts</h2>
+                    <span class="filter-chip"><span aria-hidden="true">☷</span> Filters</span>
+                </div>
+
+                <article class="card post-card">
+                    <header class="post-header">
+                        {% if profile.profile_picture %}
+                            <img class="post-avatar" src="{{ profile.profile_picture.url }}" alt="">
+                        {% else %}
+                            <span class="post-avatar post-avatar-placeholder" aria-hidden="true">AM</span>
+                        {% endif %}
+                        <div>
+                            <strong>{{ profile.display_name }}</strong>
+                            <p>Yesterday at 4:32 PM · <span aria-label="Public">◎</span></p>
+                        </div>
+                        <span class="post-menu" aria-hidden="true">···</span>
+                    </header>
+                    <p class="post-copy">A little sunshine, a good coffee, and nowhere else I need to be. ☀</p>
+                    <div class="post-art post-art-coast" role="img" aria-label="Illustration of a sunny coastal day">
+                        <span class="sun"></span>
+                        <span class="coastline"></span>
+                        <span class="coastline coast-line-two"></span>
+                        <span class="post-art-label">TAKE THE SCENIC ROUTE</span>
+                    </div>
+                    <div class="post-reactions">
+                        <span><span class="reaction-dot">♥</span> 48</span>
+                        <span>6 comments · 2 shares</span>
+                    </div>
+                    <div class="post-actions">
+                        <span>♡ Like</span>
+                        <span>◯ Comment</span>
+                        <span>↗ Share</span>
+                    </div>
+                </article>
+
+                <article class="card post-card">
+                    <header class="post-header">
+                        {% if profile.profile_picture %}
+                            <img class="post-avatar" src="{{ profile.profile_picture.url }}" alt="">
+                        {% else %}
+                            <span class="post-avatar post-avatar-placeholder" aria-hidden="true">AM</span>
+                        {% endif %}
+                        <div>
+                            <strong>{{ profile.display_name }}</strong>
+                            <p>June 12 at 9:15 AM · <span aria-label="Friends">♧</span></p>
+                        </div>
+                        <span class="post-menu" aria-hidden="true">···</span>
+                    </header>
+                    <p class="post-copy">Small reminder: you don't have to have it all figured out to enjoy where you are.</p>
+                    <div class="quote-card">
+                        <span class="quote-mark">“</span>
+                        <p>Make room for the things<br>that make you feel alive.</p>
+                        <span class="quote-caption">A NOTE TO SELF</span>
+                    </div>
+                    <div class="post-reactions">
+                        <span><span class="reaction-dot">♥</span> 92</span>
+                        <span>14 comments</span>
+                    </div>
+                    <div class="post-actions">
+                        <span>♡ Like</span>
+                        <span>◯ Comment</span>
+                        <span>↗ Share</span>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

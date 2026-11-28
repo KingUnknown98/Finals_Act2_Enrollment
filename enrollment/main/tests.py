@@ -77,4 +77,4 @@ class AccountFlowTests(TestCase):
     def test_home_requires_authentication(self):
         response = self.client.get(reverse('home'))
 
-        self.assertRedirects(response, '/?next=/home/')
+        self.assertRedirects(response, '/login/?next=/home/')
