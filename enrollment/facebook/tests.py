@@ -15,7 +15,7 @@ class FacebookProfileTests(TestCase):
         response = self.client.get('/')
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Alex Morgan')
+        self.assertContains(response, 'Awin Ocab')
         self.assertContains(response, 'Choose photo')
         self.assertContains(response, '/static/facebook/profile.css')
 
